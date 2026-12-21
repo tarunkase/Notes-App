@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>asynchronous</title>
+</head>
+<body>
+    <script>
+        
+        function getData(callback) {
+            console.log("Getting data from database");
+
+            setTimeout(() => {
+                let stud={
+                    name:"Radha",
+                    marks:98,
+                    status:"Passed"
+                }
+                callback(stud)
+            }, 3000);
+        }
+
+        function displayStudent(data) {
+            console.log(`Name: ${data.name} Marks: ${data.marks}  Status: ${data.status}`)
+        }
+
+        getData(displayStudent);
+
+
+
+
+
+        function orderPlaced() {
+
+        return new Promise((resolve, reject) => {
+            
+            console.log("order Placed");
+
+            setTimeout(() => {
+                let restuarantAvailability=false;
+
+                if (restuarantAvailability) {
+                    resolve("Order Accepted");
+                } else {
+                    reject("Restuarant is closed. Please check for another available...");
+                }
+            }, 5000);
+        }) 
+
+        }
+        orderPlaced()
+        .then((data)=>{
+            alert(data);
+        })
+        .catch((err)=>{
+            alert(err)
+        })
+        .finally(()=>{
+            alert("thanks for exploring")
+        });
+
+
+
+
+
+        function fetchData() {
+            return new Promise((resolve, reject) => {
+                alert("Fetching Data from database...");
+                
+                setTimeout(() => {
+                    let success=false;
+                    
+                    if (success) {
+                        resolve({id:1, name:"Radha", age:23, status:"Engaged"});
+                    } else {
+                        reject("Failed to fetch data");
+                    }
+                }, 3000);
+            })
+        }
+
+
+        fetchData()
+        .then((data)=>{
+            alert(`${data.name} is ${data.age} years old and she is ${data.status} with Tarun`);
+        })
+        .catch((err)=>{
+            alert(err);
+        })
+
+
+
+
+
+    </script>
+</body>
+</html>
