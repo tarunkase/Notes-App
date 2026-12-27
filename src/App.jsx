@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useEffect } from "react";
 
 
 function App() {
@@ -7,14 +8,36 @@ function App() {
 
   const [details, setDetails] = useState();
 
-  const [task, setTask] = useState([]);
+  // const [task, setTask] = useState([]);
+
+  const [task, setTask] = useState(()=>{
+    try {
+      return JSON.parse(localStorage.getItem("notes")) || [];
+    } catch {
+      return[];
+    }
+  })
+
+  //json.parse means json string la arr/obj chya original rupat convert karane 
+  //react pahila he function run karato pratek vel jheva app new chalu hoil aani old ky notes kahi aahe ka check (try) karato nasel tr print catch return nothing
+
+
+  useEffect(() => {
+    localStorage.setItem('notes', JSON.stringify(task))
+  }, [task]);
+  //json.stringify means arr/obj la string madhe convert karane
+
 
   const submitHandler =(e)=>{
     
     e.preventDefault();
+    // if (!title.trim()) return;
+    //title nasel tr note add honar nahi
 
-    // console.log(title)
-    // console.log(details)
+    if (!title.trim() || !details.trim()) {
+      alert("Title and Details can't be empty!!!");
+      return;
+    }
 
     const copyTask=[...task];
     
@@ -98,15 +121,15 @@ function App() {
                             onClick={()=>{
                               deleteNote(idx)
                             }} 
-                            className="w-full bg-red-600 cursor-pointer active:scale-95 rounded-xl p-1 font-bold mt-5">
+                            className="w-full hover:bg-red-400 bg-gray-300 cursor-pointer active:scale-95 rounded-xl font-semibold hover:font-bold">
                             Delete
                           </button>
                         </div>
                 </div>
               )
-            }) }
-              {/* <div className="rounded size-32 bg-white ">
-              </div> */}
+            }) 
+            }
+              
           </div>
       </div>
 
